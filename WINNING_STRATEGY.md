@@ -1,6 +1,5 @@
 # UrbanFloodBench — Winning Strategy (Top 1%)
 
-> **Author:** GitHub Copilot (Claude Sonnet 4.6)  
 > **Date:** March 4, 2026 | Updated: March 6, 2026  
 > **Goal:** #1 on the leaderboard. Every architectural and training decision below is justified against the metric and data structure.
 
