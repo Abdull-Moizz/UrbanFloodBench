@@ -24,11 +24,7 @@ Because the network is a graph and the target evolves over time, this is a **spa
 
 ## Approach
 
-```
-Static + dynamic features ─► Node/edge encoders ─► Heterogeneous GNN ─► GRU (per node) ─► Δ water level
-                                                   1D↔1D, 2D↔2D, 1D↔2D                       │
-                         ▲───────────────────────── autoregressive feedback ─────────────────┘
-```
+![HeteroGNN-GRU architecture](docs/architecture.svg)
 
 - **Heterogeneous graph**: separate edge types for pipe links, surface links, and the 1D↔2D coupling (manholes)
 - **Delta targets**: predict the *change* in depth above invert/ground elevation, not the absolute level

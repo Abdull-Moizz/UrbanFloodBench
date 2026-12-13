@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" width="1100" height="470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C0392B"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="470" fill="#ffffff"/>
+
+  <text x="30" y="38" font-size="20" font-weight="700" fill="#1f2937">HeteroGNN-GRU: one forecast step (repeated for every timestep)</text>
+
+  <!-- lane labels -->
+  <text x="30" y="118" font-size="13" font-weight="700" fill="#2563EB">1D nodes</text>
+  <text x="30" y="135" font-size="12" fill="#555">underground pipes</text>
+  <text x="30" y="318" font-size="13" font-weight="700" fill="#0F766E">2D nodes</text>
+  <text x="30" y="335" font-size="12" fill="#555">street surface</text>
+
+  <!-- inputs -->
+  <g font-size="13" fill="#1f2937" text-anchor="middle">
+    <rect x="150" y="85" width="170" height="70" rx="8" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="235" y="113" font-weight="600">Inputs</text>
+    <text x="235" y="132" font-size="11.5" fill="#444">static + dynamic + time</text>
+    <rect x="150" y="285" width="170" height="70" rx="8" fill="#F0FDFA" stroke="#0F766E"/>
+    <text x="235" y="313" font-weight="600">Inputs</text>
+    <text x="235" y="332" font-size="11.5" fill="#444">static + dynamic + time</text>
+
+    <!-- projection -->
+    <rect x="360" y="85" width="140" height="70" rx="8" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="430" y="113" font-weight="600">Encoder</text>
+    <text x="430" y="132" font-size="11.5" fill="#444">Linear · LayerNorm · ReLU</text>
+    <rect x="360" y="285" width="140" height="70" rx="8" fill="#F0FDFA" stroke="#0F766E"/>
+    <text x="430" y="313" font-weight="600">Encoder</text>
+    <text x="430" y="332" font-size="11.5" fill="#444">Linear · LayerNorm · ReLU</text>
+
+    <!-- GNN block -->
+    <rect x="540" y="62" width="230" height="316" rx="10" fill="#FAF5FF" stroke="#7C3AED" stroke-dasharray="5 4"/>
+    <text x="655" y="84" font-weight="700" fill="#5B21B6">HeteroConv × 2 layers</text>
+    <text x="655" y="100" font-size="11" fill="#555">SAGEConv per edge type · residual</text>
+    <rect x="565" y="110" width="180" height="45" rx="6" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="655" y="137" font-size="12.5">pipe → pipe</text>
+    <rect x="565" y="285" width="180" height="45" rx="6" fill="#F0FDFA" stroke="#0F766E"/>
+    <text x="655" y="312" font-size="12.5">surface → surface</text>
+    <rect x="565" y="192" width="180" height="56" rx="6" fill="#FFF7ED" stroke="#C2410C"/>
+    <text x="655" y="214" font-size="12.5">1D ↔ 2D coupling</text>
+    <text x="655" y="232" font-size="11" fill="#555">manholes: to_surface / to_drain</text>
+
+    <!-- GRU -->
+    <rect x="810" y="85" width="110" height="70" rx="8" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="865" y="113" font-weight="600">GRUCell</text>
+    <text x="865" y="132" font-size="11.5" fill="#444">per node</text>
+    <rect x="810" y="285" width="110" height="70" rx="8" fill="#F0FDFA" stroke="#0F766E"/>
+    <text x="865" y="313" font-weight="600">GRUCell</text>
+    <text x="865" y="332" font-size="11.5" fill="#444">per node</text>
+
+    <!-- heads -->
+    <rect x="955" y="85" width="120" height="70" rx="8" fill="#ffffff" stroke="#374151"/>
+    <text x="1015" y="113" font-weight="600">MLP head</text>
+    <text x="1015" y="132" font-size="11.5" fill="#444">Δ water level</text>
+    <rect x="955" y="285" width="120" height="70" rx="8" fill="#ffffff" stroke="#374151"/>
+    <text x="1015" y="313" font-weight="600">MLP head</text>
+    <text x="1015" y="332" font-size="11.5" fill="#444">Δ water level</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#555" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+    <line x1="320" y1="120" x2="356" y2="120"/>
+    <line x1="320" y1="320" x2="356" y2="320"/>
+    <line x1="500" y1="120" x2="561" y2="130"/>
+    <line x1="500" y1="320" x2="561" y2="308"/>
+    <line x1="745" y1="132" x2="806" y2="120"/>
+    <line x1="745" y1="308" x2="806" y2="320"/>
+    <line x1="920" y1="120" x2="951" y2="120"/>
+    <line x1="920" y1="320" x2="951" y2="320"/>
+    <line x1="655" y1="155" x2="655" y2="188" marker-start="url(#ar)"/>
+    <line x1="655" y1="252" x2="655" y2="281" marker-start="url(#ar)"/>
+  </g>
+  <!-- hidden state loops -->
+  <g stroke="#7C8796" stroke-width="1.3" fill="none" marker-end="url(#ar)">
+    <path d="M845,85 C845,60 885,60 885,81"/>
+    <path d="M845,355 C845,380 885,380 885,359"/>
+  </g>
+  <text x="865" y="56" font-size="11" fill="#555" text-anchor="middle">hidden state</text>
+
+  <!-- autoregressive feedback -->
+  <g stroke="#C0392B" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#ag)">
+    <path d="M1015,355 L1015,430 L235,430 L235,359"/>
+    <path d="M1075,120 L1090,120 L1090,445 L180,445 L180,159"/>
+  </g>
+  <text x="625" y="424" font-size="12" fill="#C0392B" text-anchor="middle">predicted levels are fed back as the next step's input (autoregressive rollout)</text>
+</svg>
